@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JP Web Design</title>
+    <link rel="icon" type="image/x-icon" href="favicon.png" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+        color: #1f2937;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .fade-up {
+        opacity: 0;
+        transform: translateY(32px);
+        animation: fadeUp 0.9s ease forwards;
+      }
+
+      .delay-1 {
+        animation-delay: 0.15s;
+      }
+
+      .delay-2 {
+        animation-delay: 0.3s;
+      }
+
+      .delay-3 {
+        animation-delay: 0.45s;
+      }
+
+      header {
+        background: linear-gradient(135deg, #0f172a, #1d4ed8);
+        color: white;
+        padding: 5rem 1.5rem 4rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::before,
+      header::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        animation: floatBlob 8s ease-in-out infinite;
+      }
+
+      header::before {
+        width: 260px;
+        height: 260px;
+        top: -70px;
+        left: -60px;
+      }
+
+      header::after {
+        width: 220px;
+        height: 220px;
+        bottom: -90px;
+        right: -40px;
+        animation-delay: -3s;
+      }
+
+      header h1 {
+        font-size: 2.8rem;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      header p {
+        max-width: 700px;
+        margin: 0 auto 1.5rem;
+        font-size: 1.1rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .btn {
+        display: inline-block;
+        background: #ffffff;
+        color: #1d4ed8;
+        padding: 0.9rem 1.5rem;
+        border: none;
+        border-radius: 10px;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: bold;
+        transition:
+          transform 0.25s ease,
+          opacity 0.25s ease,
+          box-shadow 0.25s ease,
+          background 0.25s ease;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+      }
+
+      .btn:hover {
+        transform: translateY(-3px) scale(1.02);
+        opacity: 0.98;
+        box-shadow: 0 16px 30px rgba(15, 23, 42, 0.22);
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn.pulse {
+        animation: buttonPulse 0.65s ease;
+      }
+
+      section {
+        padding: 3.5rem 1.5rem;
+        max-width: 1100px;
+        margin: auto;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-size: 2rem;
+        color: #0f172a;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+      }
+
+      .card h3 {
+        margin-bottom: 0.75rem;
+        color: #111827;
+      }
+
+      .promo {
+        background: white;
+        border: 2px solid #bfdbfe;
+        padding: 1.25rem;
+        border-radius: 14px;
+        text-align: center;
+        margin-top: 2rem;
+        font-weight: bold;
+        color: #1d4ed8;
+        box-shadow: 0 8px 20px rgba(29, 78, 216, 0.08);
+      }
+
+      .reviews {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .review {
+        background: #ffffff;
+        padding: 1.25rem;
+        border-radius: 14px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        font-style: italic;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .review:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+      }
+
+      .review strong {
+        display: block;
+        margin-top: 0.75rem;
+        font-style: normal;
+        color: #0f172a;
+      }
+
+      .cta {
+        text-align: center;
+        background: linear-gradient(135deg, #1d4ed8, #0f172a);
+        color: white;
+        border-radius: 18px;
+        padding: 2.5rem 1.5rem;
+        box-shadow: 0 16px 36px rgba(29, 78, 216, 0.18);
+      }
+
+      .cta p {
+        max-width: 700px;
+        margin: 0.75rem auto 1.25rem;
+      }
+
+      .price {
+        font-size: 2rem;
+        font-weight: bold;
+        margin: 0.75rem 0;
+      }
+
+      footer {
+        text-align: center;
+        padding: 1.5rem;
+        background: #dbeafe;
+        font-size: 0.95rem;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(32px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes floatBlob {
+        0%,
+        100% {
+          transform: translateY(0px) scale(1);
+        }
+        50% {
+          transform: translateY(18px) scale(1.05);
+        }
+      }
+
+      @keyframes buttonPulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 2rem;
+        }
+
+        h2 {
+          font-size: 1.6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 class="fade-up">Need a Website That Actually Looks Professional?</h1>
+      <p class="fade-up delay-1">
+        I build clean, modern, mobile-friendly websites for small businesses,
+        personal brands, and local organizations at prices that make sense.
+      </p>
+      <a href="#contact" class="btn fade-up delay-2" id="hero-btn"
+        >Get Your Website Started</a
+      >
+    </header>
+
+    <section class="reveal">
+      <h2>Why Choose Me?</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Affordable Pricing</h3>
+          <p>
+            Get a polished website without paying agency prices that make your
+            wallet cry.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Modern Design</h3>
+          <p>
+            Every site is built to look clean, professional, and great on
+            phones, tablets, and desktops.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Fast Turnaround</h3>
+          <p>
+            Simple, smooth process so you can get online faster and start making
+            a stronger impression.
+          </p>
+        </div>
+      </div>
+      <div class="promo">
+        Starter websites available now. Great for new businesses, side hustles,
+        and personal brands.
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>What You Can Get</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Business Websites</h3>
+          <p>
+            Perfect for barbers, restaurants, photographers, mechanics, and
+            service businesses.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Landing Pages</h3>
+          <p>
+            Promote one service, product, event, or offer with a focused page
+            that gets attention.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Website Redesigns</h3>
+          <p>
+            Turn an outdated, clunky site into something sharp, current, and
+            easier to use.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Monthly Support</h3>
+          <p>
+            Need updates after launch? Ongoing edits and maintenance are
+            available too.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>What People Want From a Website</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Credibility</h3>
+          <p>
+            A real website makes your business look more trusted and
+            established.
+          </p>
+        </div>
+        <div class="card">
+          <h3>More Customers</h3>
+          <p>
+            Make it easy for people to find you, learn about you, and contact
+            you.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Better First Impressions</h3>
+          <p>Your website should help you stand out, not scare people away.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Client Feedback</h2>
+      <div class="reviews">
+        <div class="review">
+          “The site looked way more professional than what I had before, and it
+          was much easier for customers to contact me.”
+          <strong>Local Business Owner</strong>
+        </div>
+        <div class="review">
+          “Fast, clean, and easy to work with. The whole process was simple.”
+          <strong>Freelance Client</strong>
+        </div>
+        <div class="review">
+          “Exactly what I needed to make my business look legit online.”
+          <strong>Startup Owner</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="cta">
+        <h2>Let’s Build Your Website</h2>
+        <p id="cta-text">
+          Whether you need a brand new website, a better redesign, or a simple
+          landing page, I can help you get online with something clean,
+          affordable, and professional.
+        </p>
+        <div class="price">Starting at $300</div>
+        <button class="btn" onclick="toggleOffer()">See Special Offer</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>Website Design for Small Businesses, Creators, and Side Hustles</p>
+    </footer>
+
+    <script>
+      function toggleOffer() {
+        const text = document.getElementById("cta-text");
+        if (text.textContent.includes("Whether you need")) {
+          text.textContent =
+            "Special offer: first-time clients can get a starter website with a clean homepage, contact section, and mobile-friendly design at a discounted rate.";
+        } else {
+          text.textContent =
+            "Whether you need a brand new website, a better redesign, or a simple landing page, I can help you get online with something clean, affordable, and professional.";
+        }
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      document.querySelectorAll(".reveal").forEach((element) => {
+        observer.observe(element);
+      });
+
+      const heroBtn = document.getElementById("hero-btn");
+      heroBtn.addEventListener("click", function () {
+        heroBtn.classList.add("pulse");
+        setTimeout(() => {
+          heroBtn.classList.remove("pulse");
+        }, 650);
+      });
+    </script>
+  </body>
+</html>
